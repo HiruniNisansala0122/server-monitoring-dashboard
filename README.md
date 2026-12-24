@@ -33,6 +33,10 @@ ServerWatch is a web-based monitoring application designed to monitor system per
 | Docker | Containerization |
 | Git & GitHub | Version Control |
 
+## 🖥️ Dashboard Preview
+
+![ServerWatch Dashboard](screenshots/dashboard.png)
+
 ## 📊 Dashboard Metrics
 
 - CPU utilization
