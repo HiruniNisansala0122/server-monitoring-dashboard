@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Monitoring Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>⚡ ServerWatch</h2>
+        <p>Monitoring</p>
+        <a href="/">Dashboard</a>
+        <a href="#system-health">System Health</a>
+        <a href="#performance">Performance</a>
+        <a href="#network">Network</a>
+    </div>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Server Monitoring</h1>
+                <p>Real-time server performance overview</p>
+            </div>
+            <span class="status">● System Monitoring</span>
+        </header>
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>CPU Usage</h3>
+                <h2 id="cpu">--%</h2>
+                <p>Processor Performance</p>
+            </div>
+
+            <div class="card">
+                <h3>Memory Usage</h3>
+                <h2 id="memory">--%</h2>
+                <p>RAM Utilization</p>
+            </div>
+
+            <div class="card">
+                <h3>Disk Usage</h3>
+                <h2 id="disk">--%</h2>
+                <p>Storage Utilization</p>
+            </div>
+
+            <div class="card">
+                <h3>Server Uptime</h3>
+                <h2 id="uptime">--</h2>
+                <p>Running Time</p>
+            </div>
+
+        </section>
+
+        <section class="server-info" id="system-health">
+            <h2>Server Information</h2>
+            <p>Hostname: <span id="hostname">Loading...</span></p>
+            <p>Operating System: <span id="system">Loading...</span></p>
+            <p>Connection: <span class="status">Online</span></p>
+            <p>Server Health: <span id="health">Checking...</span></p>
+        </section>
+
+        <section class="server-info" id="performance">
+            <h2>Performance Monitoring</h2>
+            <canvas id="performanceChart"></canvas>
+        </section>
+
+        <section class="cards" id="network">
+
+            <div class="card">
+                <h3>Network Sent</h3>
+                <h2 id="networkSent">-- MB</h2>
+                <p>Total Data Sent</p>
+            </div>
+
+            <div class="card">
+                <h3>Network Received</h3>
+                <h2 id="networkReceived">-- MB</h2>
+                <p>Total Data Received</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
